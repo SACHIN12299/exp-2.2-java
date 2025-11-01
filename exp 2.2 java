@@ -1,0 +1,29 @@
+import java.util.*;
+
+public class SumOfIntegers {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Integer> numbers = new ArrayList<>();
+
+        System.out.print("Enter integers separated by spaces: ");
+        String input = sc.nextLine();
+        String[] parts = input.split(" ");
+
+        // Parsing string inputs to Integer (Autoboxing)
+        for (String s : parts) {
+            Integer num = Integer.parseInt(s); // parsing string → int → autobox to Integer
+            numbers.add(num);
+        }
+
+        int sum = 0;
+        // Enhanced for-loop (Unboxing: Integer → int)
+        for (int num : numbers) {
+            sum += num;
+        }
+
+        System.out.println("The sum of all integers is: " + sum);
+        sc.close();
+    }
+}
+
+
